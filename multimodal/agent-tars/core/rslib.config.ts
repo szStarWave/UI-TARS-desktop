@@ -12,29 +12,32 @@ const BANNER = `/**
 export default defineConfig({
   source: {
     entry: {
-      index: ['src/index.ts'],
+      index: 'src/index.ts',
     },
   },
   lib: [
     {
-      format: 'cjs',
+      format: 'esm',
       syntax: 'es2021',
       bundle: true,
-      dts: true,
+      dts: {
+        bundle: true,
+      },
       banner: { js: BANNER },
-      autoExternal: {
-        dependencies: false,
-        optionalDependencies: true,
-        peerDependencies: true,
-      },
-      output: {
-        externals: ['@tarko/shared-media-utils'],
-      },
+      // autoExternal: {
+      //   dependencies: true,
+      //   optionalDependencies: true,
+      //   peerDependencies: true,
+      //   devDependencies: true,
+      // },
+      // output: {
+      //   externals: ['@tarko/shared-media-utils'],
+      // },
     },
   ],
   output: {
     target: 'node',
     cleanDistPath: false,
-    sourceMap: true,
+    sourceMap: false,
   },
 });

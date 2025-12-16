@@ -21,10 +21,9 @@ import { WorkspacePathResolver } from '../../shared/workspace-path-resolver';
 import { AgentTARSBaseEnvironment } from '../base';
 
 // Static imports for MCP modules
-// @ts-expect-error - Default esm asset has some issues
-import * as browserModule from '@agent-infra/mcp-server-browser/dist/server.cjs';
-import * as filesystemModule from '@agent-infra/mcp-server-filesystem';
-import * as commandsModule from '@agent-infra/mcp-server-commands';
+import browserModule from '@agent-infra/mcp-server-browser';
+import filesystemModule from '@agent-infra/mcp-server-filesystem';
+import commandsModule from '@agent-infra/mcp-server-commands';
 
 /**
  * AgentTARSLocalEnvironment - Handles local environment operations for AgentTARS
@@ -171,11 +170,11 @@ export class AgentTARSLocalEnvironment extends AgentTARSBaseEnvironment {
         launchOptions: {
           headless: this.options.browser?.headless,
         },
-      }),
+      }) as any,
       filesystem: filesystemModule.createServer({
         allowedDirectories: [this.workspace],
-      }),
-      commands: commandsModule.createServer(),
+      }) as any,
+      commands: commandsModule.createServer() as any,
     };
   }
 

@@ -12,29 +12,32 @@ const BANNER = `/**
 export default defineConfig({
   source: {
     entry: {
-      index: ['./src/**', '!./src/**/*.test.ts'],
+      // index: ['./src/**', '!./src/**/*.test.ts'],
+      index: "./src/index.ts",
     },
   },
   lib: [
     {
       format: 'esm',
       syntax: 'es2021',
-      bundle: false,
-      autoExternal: false,
-      dts: true,
+      bundle: true,
+      // autoExternal: false,
+      dts: {
+        bundle: true,
+      },
       banner: { js: BANNER },
     },
-    {
-      format: 'cjs',
-      syntax: 'es2021',
-      bundle: false,
-      dts: true,
-      banner: { js: BANNER },
-    },
+    // {
+    //   format: 'cjs',
+    //   syntax: 'es2021',
+    //   bundle: false,
+    //   dts: true,
+    //   banner: { js: BANNER },
+    // },
   ],
   output: {
     target: 'node',
     cleanDistPath: false,
-    sourceMap: true,
+    sourceMap: false,
   },
 });

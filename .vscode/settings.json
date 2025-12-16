@@ -18,6 +18,7 @@
     "**/*.bak": true,
     "**/*.tmp": true
   },
+  "eslint.enable": false,
   "psi-header.config": {
     "forceToTop": true
   },
